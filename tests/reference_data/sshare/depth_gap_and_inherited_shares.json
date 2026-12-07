@@ -1,0 +1,42 @@
+{
+  "input": {
+    "source": "sshare",
+    "format": "records",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "fields": ["Account", "Cluster", "EffectvUsage", "FairShare", "GrpTRESMins", "GrpTRESRaw", "ID", "LevelFS", "NormShares", "NormUsage", "Partition", "RawShares", "RawUsage", "TRESRunMins", "User"],
+    "records": [
+      {"Account": "root", "Cluster": "demo", "EffectvUsage": "1.000000", "FairShare": "",
+       "GrpTRESMins": "", "GrpTRESRaw": "cpu=20", "ID": "1", "LevelFS": "",
+       "NormShares": "1.000000", "NormUsage": "1.000000", "Partition": "", "RawShares": "",
+       "RawUsage": "1200", "TRESRunMins": "cpu=0", "User": ""},
+      {"Account": "  acct_b", "Cluster": "demo", "EffectvUsage": "1.000000", "FairShare": "",
+       "GrpTRESMins": "cpu=100000", "GrpTRESRaw": "cpu=20", "ID": "5", "LevelFS": "1.000000",
+       "NormShares": "1.000000", "NormUsage": "1.000000", "Partition": "", "RawShares": "parent",
+       "RawUsage": "1200", "TRESRunMins": "cpu=0", "User": ""},
+      {"Account": "   acct_b", "Cluster": "demo", "EffectvUsage": "1.000000",
+       "FairShare": "0.500000", "GrpTRESMins": "", "GrpTRESRaw": "cpu=20", "ID": "6",
+       "LevelFS": "0.500000", "NormShares": "1.000000", "NormUsage": "1.000000",
+       "Partition": "gpu", "RawShares": "1", "RawUsage": "1200", "TRESRunMins": "cpu=0",
+       "User": "bob"}
+    ]
+  },
+  "expect": {
+    "core.sshare_share": [
+      {"record_no": 1, "account": "root", "depth": 0, "parent_account": null},
+      {"record_no": 2, "account": "acct_b", "depth": 2, "user_name": null,
+       "parent_account": null, "shares_raw": null, "grp_tres_mins_printed": "cpu=100000"},
+      {"record_no": 3, "account": "acct_b", "depth": 3, "user_name": "bob",
+       "parent_account": null, "partition": "gpu"}
+    ],
+    "core.sshare_share_tres": [
+      {"record_no": 1, "kind": "grp_tres_raw", "ord": 0, "tres_type": "cpu", "value": 20},
+      {"record_no": 1, "kind": "tres_run_mins", "ord": 0, "tres_type": "cpu", "value": 0},
+      {"record_no": 2, "kind": "grp_tres_mins", "ord": 0, "tres_type": "cpu", "value": 100000, "unit": "tres_minutes"},
+      {"record_no": 2, "kind": "grp_tres_raw", "ord": 0, "tres_type": "cpu", "value": 20},
+      {"record_no": 2, "kind": "tres_run_mins", "ord": 0, "tres_type": "cpu", "value": 0},
+      {"record_no": 3, "kind": "grp_tres_raw", "ord": 0, "tres_type": "cpu", "value": 20},
+      {"record_no": 3, "kind": "tres_run_mins", "ord": 0, "tres_type": "cpu", "value": 0}
+    ],
+    "issues": ["tree_gap", "tree_gap", "unparsed_value"]
+  }
+}

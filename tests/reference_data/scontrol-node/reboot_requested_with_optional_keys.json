@@ -1,0 +1,74 @@
+{
+  "input": {
+    "source": "scontrol-node",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "NodeName=n004 Arch=x86_64 CoresPerSocket=16 ",
+      "   CPUAlloc=2 CPUEfctv=30 CPUTot=32 CPULoad=1.50",
+      "   AvailableFeatures=gpu,a100",
+      "   ActiveFeatures=gpu,a100",
+      "   Gres=gpu:a100:4(S:0-1),shard:16",
+      "   GresUsed=gpu:a100:1(IDX:0),shard:0",
+      "   GresDrain=N/A",
+      "   NodeAddr=n004 NodeHostName=n004 Version=26.05.4",
+      "   OS=Linux 5.14.0 #1 SMP ",
+      "   RealMemory=512000 AllocMem=8192 FreeMem=400000 Sockets=2 Boards=1",
+      "   State=IDLE+COMPLETING+DRAIN+REBOOT_REQUESTED NextState=RESUME ThreadsPerCore=1 TmpDisk=100000 Weight=10 Owner=N/A MCS_label=N/A",
+      "   Partitions=gpu",
+      "   BootTime=1799900000 SlurmdStartTime=1799900600 LastBusyTime=1799999000 ResumeAfterTime=1800003600",
+      "   SuspendTime=3600",
+      "   CfgTRES=cpu=30,mem=512000M,billing=30,gres/gpu=4,gres/gpu:a100=4",
+      "   AllocTRES=cpu=2,mem=8G",
+      "   CurrentWatts=350 AveWatts=300",
+      "   RestrictedCoresPerGPU=0-7,16-23",
+      "   ReservationName=maint",
+      "   Comment=planned maintenance, a=b",
+      "   Extra=rack=7",
+      "   NewKey=1",
+      "   Reason=stuck CG jobs, needs reboot (2027-01-15 07:00:00) [alice@1799996400]"
+    ]
+  },
+  "expect": {
+    "core.scontrol_node": [
+      {"node_name": "n004", "cpu_effective_count": 30, "cpu_count": 32, "cpu_load": 1.5,
+       "tmp_disk_bytes": 104857600000, "weight": 10, "current_watts": 350, "average_watts": 300,
+       "restricted_cores_per_gpu_printed": "0-7,16-23",
+       "state": "IDLE", "state_flags": ["COMPLETING", "DRAIN", "REBOOT_REQUESTED"],
+       "state_printed": "IDLE+COMPLETING+DRAIN+REBOOT_REQUESTED", "next_state": "RESUME",
+       "reason": "stuck CG jobs, needs reboot (2027-01-15 07:00:00)", "reason_user": "alice",
+       "reason_at": "2027-01-15T07:00:00Z",
+       "reservation": "maint", "comment": "planned maintenance, a=b", "extra": "rack=7",
+       "resume_after_at": "2027-01-15T09:00:00Z",
+       "suspend_time_s": 3600, "suspend_time_unlimited": false,
+       "partition": "gpu", "partition_printed": "gpu",
+       "gres_printed": "gpu:a100:4(S:0-1),shard:16",
+       "gres_used_printed": "gpu:a100:1(IDX:0),shard:0", "gres_drain_printed": null}
+    ],
+    "core.scontrol_node_partition": [
+      {"node_name": "n004", "ord": 0, "partition": "gpu"}
+    ],
+    "core.scontrol_node_feature": [
+      {"kind": "available", "ord": 0, "feature": "gpu"},
+      {"kind": "available", "ord": 1, "feature": "a100"},
+      {"kind": "active", "ord": 0, "feature": "gpu"},
+      {"kind": "active", "ord": 1, "feature": "a100"}
+    ],
+    "core.scontrol_node_tres": [
+      {"kind": "cfg", "ord": 0, "tres_type": "cpu", "value": 30},
+      {"kind": "cfg", "ord": 1, "tres_type": "mem", "value": 536870912000},
+      {"kind": "cfg", "ord": 2, "tres_type": "billing", "value": 30},
+      {"kind": "cfg", "ord": 3, "tres_type": "gres", "tres_name": "gpu", "value": 4},
+      {"kind": "cfg", "ord": 4, "tres_type": "gres", "tres_name": "gpu:a100", "value": 4},
+      {"kind": "alloc", "ord": 0, "tres_type": "cpu", "value": 2},
+      {"kind": "alloc", "ord": 1, "tres_type": "mem", "value": 8589934592}
+    ],
+    "core.scontrol_node_gres": [
+      {"node_name": "n004", "kind": "cfg", "ord": 0, "tres_type": "gres", "tres_name": "gpu:a100", "value": 4, "unit": "count", "printed": "gpu:a100:4(S:0-1)"},
+      {"node_name": "n004", "kind": "cfg", "ord": 1, "tres_type": "gres", "tres_name": "shard", "value": 16, "unit": "count", "printed": "shard:16"},
+      {"node_name": "n004", "kind": "used", "ord": 0, "tres_type": "gres", "tres_name": "gpu:a100", "value": 1, "unit": "count", "printed": "gpu:a100:1(IDX:0)"},
+      {"node_name": "n004", "kind": "used", "ord": 1, "tres_type": "gres", "tres_name": "shard", "value": 0, "unit": "count", "printed": "shard:0"}
+    ],
+    "issues": ["unmapped_field"]
+  }
+}

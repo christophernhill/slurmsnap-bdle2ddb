@@ -1,0 +1,39 @@
+{
+  "input": {
+    "source": "scontrol-partition",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "PartitionName=spare",
+      "   AllowGroups=ALL DenyAccounts=acct_b DenyQos=high",
+      "   AllocNodes=ALL Default=NO QoS=N/A Alternate=cpu",
+      "   DefaultTime=NONE DisableRootJobs=NO Exclusive=NO GraceTime=0 Hidden=YES",
+      "   MaxNodes=UNLIMITED MaxTime=UNLIMITED MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED",
+      "   Nodes=(null)",
+      "   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO",
+      "   OverTimeLimit=NONE PreemptMode=OFF",
+      "   State=INACTIVE TotalCPUs=0 TotalNodes=0 SelectTypeParameters=NONE",
+      "   JobDefaults=(null)",
+      "   DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED",
+      "   TRES=(null)"
+    ]
+  },
+  "expect": {
+    "core.scontrol_partition": [
+      {"partition": "spare", "state": "INACTIVE", "is_hidden": true, "alternate": "cpu",
+       "allow_accounts_printed": null, "is_allow_account_all": null,
+       "deny_accounts_printed": "acct_b", "is_deny_account_all": false,
+       "allow_qos_printed": null, "is_allow_qos_all": null,
+       "deny_qos_printed": "high", "is_deny_qos_all": false,
+       "max_time_s": null, "max_time_unlimited": true,
+       "def_mem_per_node_bytes": null, "def_mem_per_node_unlimited": true,
+       "node_count": 0, "cpu_count": 0, "nodes_printed": null, "tres_printed": null}
+    ],
+    "core.scontrol_partition_node": [],
+    "core.scontrol_partition_tres": [],
+    "core.scontrol_partition_access": [
+      {"partition": "spare", "kind": "deny_account", "ord": 0, "name": "acct_b", "negated": false},
+      {"partition": "spare", "kind": "deny_qos", "ord": 0, "name": "high", "negated": false}
+    ]
+  }
+}

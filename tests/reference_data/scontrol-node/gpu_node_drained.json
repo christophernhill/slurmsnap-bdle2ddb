@@ -1,0 +1,71 @@
+{
+  "input": {
+    "source": "scontrol-node",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "NodeName=n001 Arch=x86_64 CoresPerSocket=16 ",
+      "   CPUAlloc=8 CPUEfctv=32 CPUTot=32 CPULoad=7.85",
+      "   AvailableFeatures=cpu,avx2",
+      "   ActiveFeatures=cpu,avx2",
+      "   Gres=gpu:4(S:0-1)",
+      "   NodeAddr=n001 NodeHostName=n001 Version=26.05.4",
+      "   OS=Linux 5.14.0 #1 SMP ",
+      "   RealMemory=256000 AllocMem=65536 FreeMem=180000 Sockets=2 Boards=1",
+      "   State=MIXED+DRAIN ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A",
+      "   Partitions=cpu,gpu",
+      "   BootTime=1799900000 SlurmdStartTime=1799900600 LastBusyTime=1799999000 ResumeAfterTime=None",
+      "   SuspendTime=INFINITE",
+      "   CfgTRES=cpu=32,mem=256000M,billing=32,gres/gpu=4",
+      "   AllocTRES=cpu=8,mem=64G,gres/gpu=1",
+      "   CurrentWatts=0 AveWatts=0",
+      "   Reason=PSU swap [alice@1799990000]"
+    ]
+  },
+  "expect": {
+    "core.scontrol_node": [
+      {"object_no": 1, "cluster": "demo", "node_name": "n001", "node_addr": "n001",
+       "node_hostname": "n001", "arch": "x86_64", "os": "Linux 5.14.0 #1 SMP",
+       "version": "26.05.4", "owner": null, "mcs_label": null,
+       "board_count": 1, "socket_count": 2, "cores_per_socket": 16, "threads_per_core": 1,
+       "cpu_count": 32, "cpu_effective_count": 32, "cpu_alloc_count": 8, "cpu_load": 7.85,
+       "real_memory_bytes": 268435456000, "alloc_memory_bytes": 68719476736,
+       "free_memory_bytes": 188743680000, "tmp_disk_bytes": 0, "weight": 1,
+       "current_watts": 0, "average_watts": 0, "restricted_cores_per_gpu_printed": null,
+       "state": "MIXED", "state_flags": ["DRAIN"], "state_printed": "MIXED+DRAIN",
+       "next_state": null, "reason": "PSU swap", "reason_user": "alice",
+       "reason_at": "2027-01-15T05:13:20Z", "reason_printed": "PSU swap [alice@1799990000]",
+       "reservation": null, "comment": null, "extra": null,
+       "boot_at": "2027-01-14T04:13:20Z", "slurmd_start_at": "2027-01-14T04:23:20Z",
+       "last_busy_at": "2027-01-15T07:43:20Z", "resume_after_at": null,
+       "suspend_time_s": null, "suspend_time_unlimited": true,
+       "partition": null, "partition_printed": "cpu,gpu",
+       "available_features_printed": "cpu,avx2", "active_features_printed": "cpu,avx2",
+       "cfg_tres_printed": "cpu=32,mem=256000M,billing=32,gres/gpu=4",
+       "alloc_tres_printed": "cpu=8,mem=64G,gres/gpu=1", "gres_printed": "gpu:4(S:0-1)",
+       "gres_used_printed": null, "gres_drain_printed": null}
+    ],
+    "core.scontrol_node_partition": [
+      {"node_name": "n001", "ord": 0, "partition": "cpu"},
+      {"node_name": "n001", "ord": 1, "partition": "gpu"}
+    ],
+    "core.scontrol_node_feature": [
+      {"node_name": "n001", "kind": "available", "ord": 0, "feature": "cpu", "negated": false},
+      {"node_name": "n001", "kind": "available", "ord": 1, "feature": "avx2", "negated": false},
+      {"node_name": "n001", "kind": "active", "ord": 0, "feature": "cpu", "negated": false},
+      {"node_name": "n001", "kind": "active", "ord": 1, "feature": "avx2", "negated": false}
+    ],
+    "core.scontrol_node_tres": [
+      {"node_name": "n001", "kind": "cfg", "ord": 0, "tres_type": "cpu", "tres_name": null, "value": 32, "unit": "count", "printed": "cpu=32"},
+      {"node_name": "n001", "kind": "cfg", "ord": 1, "tres_type": "mem", "tres_name": null, "value": 268435456000, "unit": "bytes", "printed": "mem=256000M"},
+      {"node_name": "n001", "kind": "cfg", "ord": 2, "tres_type": "billing", "tres_name": null, "value": 32, "unit": "count", "printed": "billing=32"},
+      {"node_name": "n001", "kind": "cfg", "ord": 3, "tres_type": "gres", "tres_name": "gpu", "value": 4, "unit": "count", "printed": "gres/gpu=4"},
+      {"node_name": "n001", "kind": "alloc", "ord": 0, "tres_type": "cpu", "tres_name": null, "value": 8, "unit": "count", "printed": "cpu=8"},
+      {"node_name": "n001", "kind": "alloc", "ord": 1, "tres_type": "mem", "tres_name": null, "value": 68719476736, "unit": "bytes", "printed": "mem=64G"},
+      {"node_name": "n001", "kind": "alloc", "ord": 2, "tres_type": "gres", "tres_name": "gpu", "value": 1, "unit": "count", "printed": "gres/gpu=1"}
+    ],
+    "core.scontrol_node_gres": [
+      {"node_name": "n001", "kind": "cfg", "ord": 0, "tres_type": "gres", "tres_name": "gpu", "value": 4, "unit": "count", "printed": "gpu:4(S:0-1)"}
+    ]
+  }
+}

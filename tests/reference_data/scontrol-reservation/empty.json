@@ -1,0 +1,14 @@
+{
+  "input": {
+    "source": "scontrol-reservation",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": ["No reservations in the system"]
+  },
+  "expect": {
+    "core.scontrol_reservation": [],
+    "core.scontrol_reservation_node": [],
+    "core.scontrol_reservation_tres": [],
+    "core.scontrol_reservation_access": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "input": {
+    "source": "sacctmgr-qos",
+    "format": "json",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "collection": "qos",
+    "items": [
+      {"id": 9, "name": "unlimited", "description": "no limits", "flags": [],
+       "priority": {"set": true, "infinite": false, "number": 0},
+       "usage_factor": {"set": true, "infinite": false, "number": 1.0},
+       "usage_threshold": {"set": false, "infinite": true, "number": 0},
+       "preempt": {"list": [], "mode": ["DISABLED"],
+                   "exempt_time": {"set": false, "infinite": true, "number": 0}},
+       "limits": {
+         "factor": {"set": false, "infinite": true, "number": 0},
+         "grace_time": 0,
+         "max": {
+           "active_jobs": {"accruing": {"set": false, "infinite": true, "number": 0},
+                           "count": {"set": false, "infinite": true, "number": 0}},
+           "jobs": {"count": {"set": false, "infinite": true, "number": 0},
+                    "active_jobs": {"per": {"account": {"set": false, "infinite": true, "number": 0},
+                                            "user": {"set": false, "infinite": true, "number": 0}}},
+                    "per": {"account": {"set": false, "infinite": true, "number": 0},
+                            "user": {"set": false, "infinite": true, "number": 0}}},
+           "wall_clock": {"per": {"qos": {"set": false, "infinite": true, "number": 0},
+                                  "job": {"set": false, "infinite": true, "number": 0}}},
+           "accruing": {"per": {"account": {"set": false, "infinite": true, "number": 0},
+                                "user": {"set": false, "infinite": true, "number": 0}}},
+           "tres": {
+             "total": [],
+             "minutes": {"total": [], "per": {"qos": [], "job": [], "account": [], "user": []}},
+             "per": {"account": [], "job": [], "node": [], "user": []}
+           }
+         },
+         "min": {"priority_threshold": {"set": false, "infinite": true, "number": 0},
+                 "tres": {"per": {"job": []}}}
+       }}
+    ]
+  },
+  "expect": {
+    "core.sacctmgr_qos": [
+      {"qos_id": 9, "qos": "unlimited", "description": "no limits", "flags": [],
+       "priority": 0, "priority_unlimited": false, "usage_factor": 1.0,
+       "preempt_mode": ["DISABLED"], "preempt_exempt_time_s": null,
+       "preempt_exempt_time_unlimited": true, "max_wall_s": null, "max_wall_unlimited": true}
+    ],
+    "core.sacctmgr_qos_preempt": [],
+    "core.sacctmgr_qos_tres_limit": []
+  }
+}

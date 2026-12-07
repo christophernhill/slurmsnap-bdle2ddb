@@ -1,0 +1,32 @@
+{
+  "input": {
+    "source": "scontrol-reservation",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "ReservationName=weekend StartTime=1800100000 EndTime=1800272800 Duration=2-00:00:00",
+      "   Nodes=n003 NodeCnt=1 CoreCnt=16 Features=(null) PartitionName=(null) Flags=IGNORE_JOBS,STATIC,PURGE_COMP=00:05:00",
+      "   TRES=cpu=16,gres/gpu=2",
+      "   Users=(null) Groups=staff Accounts=(null) Licenses=(null) State=INACTIVE BurstBuffer=(null)",
+      "   MaxStartDelay=(null) AllowedPartitions=cpu,gpu QOS=normal",
+      "   Comment=Kept free for the weekend run, see ticket 42"
+    ]
+  },
+  "expect": {
+    "core.scontrol_reservation": [
+      {"reservation": "weekend", "duration_s": 172800, "state": "INACTIVE", "partition": null,
+       "flags": ["IGNORE_JOBS", "STATIC", "PURGE_COMP=00:05:00"],
+       "allowed_partitions_printed": "cpu,gpu", "qos_printed": "normal",
+       "comment": "Kept free for the weekend run, see ticket 42",
+       "users_printed": null, "groups_printed": "staff"}
+    ],
+    "core.scontrol_reservation_node": [{"reservation": "weekend", "ord": 0, "node_name": "n003"}],
+    "core.scontrol_reservation_tres": [
+      {"reservation": "weekend", "ord": 0, "tres_type": "cpu", "value": 16.0, "unit": "count"},
+      {"reservation": "weekend", "ord": 1, "tres_type": "gres", "tres_name": "gpu", "value": 2.0, "unit": "count", "printed": "gres/gpu=2"}
+    ],
+    "core.scontrol_reservation_access": [
+      {"reservation": "weekend", "kind": "group", "ord": 0, "name": "staff", "negated": false}
+    ]
+  }
+}

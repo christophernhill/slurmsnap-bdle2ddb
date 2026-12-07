@@ -1,0 +1,21 @@
+{
+  "input": {
+    "source": "scontrol-reservation",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "ReservationName=maint StartTime=1800000000 EndTime=1800003600 Duration=01:00:00 ",
+      "   Nodes=n001 NodeCnt=1 CoreCnt=16 Features=(null) PartitionName=cpu Flags=MAINT",
+      "   TRES=cpu=16 NewKey=surprise",
+      "   Users=alice Groups=(null) Accounts=(null) Licenses=(null) State=ACTIVE BurstBuffer=(null)",
+      "   MaxStartDelay=(null) AllowedPartitions=(null) QOS=(null)"
+    ]
+  },
+  "expect": {
+    "core.scontrol_reservation": [
+      {"reservation": "maint", "duration_s": 3600, "nodes_printed": "n001", "state": "ACTIVE"}
+    ],
+    "core.scontrol_reservation_node": [{"reservation": "maint", "ord": 0, "node_name": "n001"}],
+    "issues": ["unmapped_field"]
+  }
+}

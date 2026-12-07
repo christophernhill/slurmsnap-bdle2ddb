@@ -1,0 +1,24 @@
+{
+  "input": {
+    "source": "sprio",
+    "format": "records",
+    "header": {
+      "captured": "2027-01-15T08:00:00Z",
+      "cluster": "demo",
+      "names": "%A=AGE %a=AGE %B=ASSOC %b=ASSOC %c=CLUSTER %F=FAIRSHARE %f=FAIRSHARE %i=JOBID %J=JOBSIZE %j=JOBSIZE %N=NICE %n=QOSNAME %o=ACCOUNT %P=PARTITION %p=PARTITION %Q=QOS %q=QOS %r=PARTITION %S=SITE %s=SLUID %T=TRES %t=TRES %u=USER %Y=PRIORITY %y=PRIORITY",
+      "blanked": "%r %S (empty columns: sprio was killed by signal 11 with them)"
+    },
+    "fields": ["%A", "%a", "%B", "%b", "%c", "%F", "%f", "%i", "%J", "%j", "%N", "%n", "%o", "%P", "%p", "%Q", "%q", "%r", "%S", "%s", "%T", "%t", "%u", "%Y", "%y"],
+    "records": [
+      {"%A": "16", "%a": "0.0160000", "%B": "0", "%b": "0.0000000", "%c": "(null)",
+       "%F": "2500", "%f": "0.2500000", "%i": "1001", "%J": "10", "%j": "0.0010000",
+       "%N": "0", "%n": "normal", "%o": "acct_a", "%P": "1000", "%p": "1.0000000",
+       "%Q": "0", "%q": "0.0000000", "%r": "", "%S": "", "%s": "s1001", "%T": "",
+       "%t": "", "%u": "alice", "%Y": "3526", "%y": "0.0000008"}
+    ]
+  },
+  "expect": {
+    "core.sprio_priority": [],
+    "issues": ["blanked_field", "blanked_field"]
+  }
+}

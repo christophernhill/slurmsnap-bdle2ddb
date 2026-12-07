@@ -1,0 +1,50 @@
+{
+  "input": {
+    "source": "scontrol-node",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "NodeName=n003 CoresPerSocket=16 ",
+      "   CPUAlloc=0 CPUEfctv=32 CPUTot=32 CPULoad=N/A",
+      "   AvailableFeatures=cpu",
+      "   ActiveFeatures=cpu",
+      "   Gres=(null)",
+      "   NodeAddr=n003 NodeHostName=n003 ",
+      "   RealMemory=256000 AllocMem=0 FreeMem=N/A Sockets=2 Boards=1",
+      "   State=UNKNOWN+NOT_RESPONDING ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A",
+      "   Partitions=cpu",
+      "   BootTime=None SlurmdStartTime=None LastBusyTime=Unknown ResumeAfterTime=None",
+      "   SuspendTime=INFINITE",
+      "   CfgTRES=cpu=32,mem=256000M,billing=32",
+      "   AllocTRES=",
+      "   CurrentWatts=0 AveWatts=0",
+      "   Reason=Not responding [slurm@1800000000]"
+    ]
+  },
+  "expect": {
+    "core.scontrol_node": [
+      {"node_name": "n003", "arch": null, "os": null, "version": null, "cpu_load": null,
+       "free_memory_bytes": null,
+       "state": "UNKNOWN", "state_flags": ["NOT_RESPONDING"],
+       "state_printed": "UNKNOWN+NOT_RESPONDING",
+       "boot_at": null, "slurmd_start_at": null, "last_busy_at": null,
+       "reason": "Not responding", "reason_user": "slurm",
+       "reason_at": "2027-01-15T08:00:00Z",
+       "reason_printed": "Not responding [slurm@1800000000]",
+       "partition": "cpu", "partition_printed": "cpu"}
+    ],
+    "core.scontrol_node_partition": [
+      {"node_name": "n003", "ord": 0, "partition": "cpu"}
+    ],
+    "core.scontrol_node_feature": [
+      {"node_name": "n003", "kind": "available", "ord": 0, "feature": "cpu"},
+      {"node_name": "n003", "kind": "active", "ord": 0, "feature": "cpu"}
+    ],
+    "core.scontrol_node_tres": [
+      {"kind": "cfg", "ord": 0, "tres_type": "cpu"},
+      {"kind": "cfg", "ord": 1, "tres_type": "mem"},
+      {"kind": "cfg", "ord": 2, "tres_type": "billing"}
+    ],
+    "core.scontrol_node_gres": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "input": {
+    "source": "sacctmgr-assoc",
+    "format": "json",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "collection": "associations",
+    "items": []
+  },
+  "expect": {
+    "core.sacctmgr_assoc": [],
+    "core.sacctmgr_assoc_qos": [],
+    "core.sacctmgr_assoc_tres_limit": [],
+    "issues": ["empty_collection"]
+  }
+}

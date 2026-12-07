@@ -1,0 +1,59 @@
+{
+  "input": {
+    "source": "scontrol-partition",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "PartitionName=cpu",
+      "   AllowGroups=staff AllowAccounts=ALL AllowQos=normal",
+      "   AllocNodes=ALL Default=YES QoS=N/A",
+      "   DefaultTime=12:00:00 DisableRootJobs=NO Exclusive=NO GraceTime=60 Hidden=NO",
+      "   MaxNodes=2 MaxTime=3-00:00:00 MinNodes=1 LLN=YES MaxCPUsPerNode=16 MaxCPUsPerSocket=UNLIMITED",
+      "   NodeSets=cpu_nodes",
+      "   Nodes=n001,n002",
+      "   PriorityJobFactor=1 PriorityTier=2 RootOnly=NO ReqResv=NO OverSubscribe=FORCE:2",
+      "   OverTimeLimit=30 PreemptMode=REQUEUE",
+      "   State=UP TotalCPUs=64 TotalNodes=2 SelectTypeParameters=CR_CORE_MEMORY",
+      "   JobDefaults=DefCpuPerGPU=4",
+      "   DefMemPerNode=4000 MaxMemPerCPU=8000",
+      "   TRES=cpu=64,mem=512000M,node=2,billing=64"
+    ]
+  },
+  "expect": {
+    "core.scontrol_partition": [
+      {"partition": "cpu", "state": "UP", "is_default": true, "qos": null,
+       "allow_groups_printed": "staff", "is_allow_group_all": false,
+       "allow_accounts_printed": "ALL", "is_allow_account_all": true,
+       "allow_qos_printed": "normal", "is_allow_qos_all": false,
+       "max_time_s": 259200, "max_time_unlimited": false,
+       "default_time_s": 43200, "default_time_unlimited": false,
+       "over_time_limit_s": 1800, "over_time_limit_unlimited": false, "grace_time_s": 60,
+       "min_nodes": 1, "max_nodes": 2, "max_nodes_unlimited": false,
+       "max_cpus_per_node": 16, "max_cpus_per_node_unlimited": false,
+       "max_cpus_per_socket": null, "max_cpus_per_socket_unlimited": true,
+       "def_mem_per_node_bytes": 4194304000, "def_mem_per_node_unlimited": false,
+       "def_mem_per_cpu_bytes": null, "def_mem_per_cpu_unlimited": null,
+       "max_mem_per_node_bytes": null, "max_mem_per_node_unlimited": null,
+       "max_mem_per_cpu_bytes": 8388608000, "max_mem_per_cpu_unlimited": false,
+       "job_defaults_printed": "DefCpuPerGPU=4", "priority_tier": 2,
+       "preempt_mode": ["REQUEUE"], "oversubscribe": "FORCE:2", "is_least_loaded_nodes": true,
+       "select_type_parameters": ["CR_CORE_MEMORY"],
+       "node_count": 2, "nodes_printed": "n001,n002", "node_sets_printed": "cpu_nodes",
+       "tres_billing_weights_printed": null}
+    ],
+    "core.scontrol_partition_node": [
+      {"partition": "cpu", "ord": 0, "node_name": "n001"},
+      {"partition": "cpu", "ord": 1, "node_name": "n002"}
+    ],
+    "core.scontrol_partition_tres": [
+      {"kind": "tres", "ord": 0, "tres_type": "cpu", "value": 64},
+      {"kind": "tres", "ord": 1, "tres_type": "mem", "value": 536870912000},
+      {"kind": "tres", "ord": 2, "tres_type": "node", "value": 2},
+      {"kind": "tres", "ord": 3, "tres_type": "billing", "value": 64}
+    ],
+    "core.scontrol_partition_access": [
+      {"partition": "cpu", "kind": "allow_group", "ord": 0, "name": "staff", "negated": false},
+      {"partition": "cpu", "kind": "allow_qos", "ord": 0, "name": "normal", "negated": false}
+    ]
+  }
+}

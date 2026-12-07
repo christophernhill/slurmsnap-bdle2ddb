@@ -1,0 +1,74 @@
+{
+  "input": {
+    "source": "sacctmgr-assoc",
+    "format": "json",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "collection": "associations",
+    "items": [
+      {"id": 2, "account": "acct_a", "user": "", "partition": "", "cluster": "demo",
+       "parent_account": "root", "lineage": "/root/acct_a/", "is_default": false,
+       "shares_raw": 100, "priority": {"set": false, "infinite": true, "number": 0},
+       "qos": ["normal"], "default": {"qos": ""}, "comment": "", "flags": [],
+       "accounting": [],
+       "max": {
+         "jobs": {"per": {"count": {"set": false, "infinite": true, "number": 0},
+                          "accruing": {"set": false, "infinite": true, "number": 0},
+                          "submitted": {"set": false, "infinite": true, "number": 0},
+                          "wall_clock": {"set": false, "infinite": true, "number": 0}},
+                  "active": {"set": true, "infinite": false, "number": 50},
+                  "accruing": {"set": false, "infinite": true, "number": 0},
+                  "total": {"set": false, "infinite": true, "number": 0}},
+         "tres": {"total": [{"type": "cpu", "name": "", "id": 1, "count": 256},
+                            {"type": "mem", "name": "", "id": 2, "count": 1048576}],
+                  "group": {"minutes": [], "active": []},
+                  "minutes": {"total": [], "per": {"job": []}},
+                  "per": {"job": [], "node": []}},
+         "per": {"account": {"wall_clock": {"set": false, "infinite": true, "number": 0}}}},
+       "min": {"priority_threshold": {"set": false, "infinite": true, "number": 0}}},
+      {"id": 3, "account": "acct_a", "user": "alice", "partition": "", "cluster": "demo",
+       "parent_account": "", "lineage": "/root/acct_a/0-alice/", "is_default": true,
+       "shares_raw": 1, "priority": {"set": false, "infinite": true, "number": 0},
+       "qos": ["normal", "high"], "default": {"qos": "normal"}, "comment": "", "flags": [],
+       "accounting": [],
+       "max": {
+         "jobs": {"per": {"count": {"set": false, "infinite": true, "number": 0},
+                          "accruing": {"set": false, "infinite": true, "number": 0},
+                          "submitted": {"set": false, "infinite": true, "number": 0},
+                          "wall_clock": {"set": true, "infinite": false, "number": 2880}},
+                  "active": {"set": false, "infinite": true, "number": 0},
+                  "accruing": {"set": false, "infinite": true, "number": 0},
+                  "total": {"set": true, "infinite": false, "number": 1000}},
+         "tres": {"total": [], "group": {"minutes": [], "active": []},
+                  "minutes": {"total": [], "per": {"job": []}},
+                  "per": {"job": [], "node": []}},
+         "per": {"account": {"wall_clock": {"set": false, "infinite": true, "number": 0}}}},
+       "min": {"priority_threshold": {"set": false, "infinite": true, "number": 0}}}
+    ]
+  },
+  "expect": {
+    "core.sacctmgr_assoc": [
+      {"item_no": 1, "cluster": "demo", "assoc_id": 2, "account": "acct_a", "user_name": null,
+       "partition": null, "parent_account": "root", "lineage": "/root/acct_a/",
+       "is_default": false, "shares_raw": 100,
+       "priority": null, "priority_unlimited": true, "default_qos": null, "comment": null,
+       "flags": [], "grp_jobs": 50, "grp_jobs_unlimited": false, "grp_submit_jobs": null,
+       "grp_submit_jobs_unlimited": true, "grp_wall_s": null, "grp_wall_unlimited": true,
+       "max_wall_s": null, "max_wall_unlimited": true},
+      {"item_no": 2, "assoc_id": 3, "account": "acct_a", "user_name": "alice",
+       "parent_account": null, "lineage": "/root/acct_a/0-alice/", "is_default": true,
+       "shares_raw": 1, "default_qos": "normal", "grp_jobs": null, "grp_jobs_unlimited": true,
+       "grp_submit_jobs": 1000, "grp_submit_jobs_unlimited": false, "max_wall_s": 172800,
+       "max_wall_unlimited": false, "min_priority_threshold": null,
+       "min_priority_threshold_unlimited": true}
+    ],
+    "core.sacctmgr_assoc_qos": [
+      {"assoc_id": 2, "ord": 0, "qos": "normal", "negated": false},
+      {"assoc_id": 3, "ord": 0, "qos": "normal", "negated": false},
+      {"assoc_id": 3, "ord": 1, "qos": "high", "negated": false}
+    ],
+    "core.sacctmgr_assoc_tres_limit": [
+      {"item_no": 1, "assoc_id": 2, "limit_name": "GrpTRES", "json_path": "max.tres.total", "ord": 0, "tres_type": "cpu", "tres_name": null, "tres_id": 1, "value": 256, "unit": "count", "printed": "cpu=256"},
+      {"item_no": 1, "assoc_id": 2, "limit_name": "GrpTRES", "json_path": "max.tres.total", "ord": 1, "tres_type": "mem", "tres_name": null, "tres_id": 2, "value": 1099511627776, "unit": "bytes", "printed": "mem=1048576"}
+    ]
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "input": {
+    "source": "sacctmgr-qos",
+    "format": "json",
+    "header": {
+      "captured": "2027-01-15T08:00:00Z",
+      "cluster": "demo"
+    },
+    "collection": "qos",
+    "items": [
+      {
+        "id": 2,
+        "name": "high",
+        "description": "high priority",
+        "flags": [
+          "DENY_LIMIT"
+        ],
+        "priority": {
+          "set": true,
+          "infinite": false,
+          "number": 1000
+        },
+        "usage_factor": {
+          "set": true,
+          "infinite": false,
+          "number": 2.0
+        },
+        "usage_threshold": {
+          "set": false,
+          "infinite": true,
+          "number": 0
+        },
+        "preempt": {
+          "list": [
+            "normal"
+          ],
+          "mode": [
+            "REQUEUE"
+          ],
+          "exempt_time": {
+            "set": true,
+            "infinite": false,
+            "number": 600
+          }
+        },
+        "limits": {
+          "factor": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "grace_time": 0,
+          "max": {
+            "active_jobs": {
+              "accruing": {
+                "set": false,
+                "infinite": true,
+                "number": 0
+              },
+              "count": {
+                "set": false,
+                "infinite": true,
+                "number": 0
+              }
+            },
+            "jobs": {
+              "count": {
+                "set": false,
+                "infinite": true,
+                "number": 0
+              },
+              "active_jobs": {
+                "per": {
+                  "account": {
+                    "set": false,
+                    "infinite": true,
+                    "number": 0
+                  },
+                  "user": {
+                    "set": true,
+                    "infinite": false,
+                    "number": 8
+                  }
+                }
+              },
+              "per": {
+                "account": {
+                  "set": false,
+                  "infinite": true,
+                  "number": 0
+                },
+                "user": {
+                  "set": true,
+                  "infinite": false,
+                  "number": 100
+                }
+              }
+            },
+            "wall_clock": {
+              "per": {
+                "qos": {
+                  "set": false,
+                  "infinite": true,
+                  "number": 0
+                },
+                "job": {
+                  "set": true,
+                  "infinite": false,
+                  "number": 1440
+                }
+              }
+            },
+            "accruing": {
+              "per": {
+                "account": {
+                  "set": false,
+                  "infinite": true,
+                  "number": 0
+                },
+                "user": {
+                  "set": false,
+                  "infinite": true,
+                  "number": 0
+                }
+              }
+            },
+            "tres": {
+              "total": [],
+              "minutes": {
+                "total": [],
+                "per": {
+                  "qos": [],
+                  "job": [
+                    {
+                      "type": "cpu",
+                      "name": "",
+                      "id": 1,
+                      "count": 100000
+                    }
+                  ],
+                  "account": [],
+                  "user": []
+                }
+              },
+              "per": {
+                "account": [],
+                "job": [],
+                "node": [],
+                "user": [
+                  {
+                    "type": "cpu",
+                    "name": "",
+                    "id": 1,
+                    "count": 64
+                  },
+                  {
+                    "type": "mem",
+                    "name": "",
+                    "id": 2,
+                    "count": 262144
+                  },
+                  {
+                    "type": "gres",
+                    "name": "gpu",
+                    "id": 1001,
+                    "count": 4
+                  }
+                ]
+              }
+            }
+          },
+          "min": {
+            "priority_threshold": {
+              "set": false,
+              "infinite": true,
+              "number": 0
+            },
+            "tres": {
+              "per": {
+                "job": []
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "expect": {
+    "core.sacctmgr_qos": [
+      {
+        "item_no": 1,
+        "cluster": "demo",
+        "qos_id": 2,
+        "qos": "high",
+        "description": "high priority",
+        "flags": [
+          "DENY_LIMIT"
+        ],
+        "priority": 1000,
+        "priority_unlimited": false,
+        "usage_factor": 2.0,
+        "usage_factor_unlimited": false,
+        "usage_threshold": null,
+        "usage_threshold_unlimited": true,
+        "limit_factor": null,
+        "limit_factor_unlimited": true,
+        "grace_time_s": 0,
+        "preempt_mode": [
+          "REQUEUE"
+        ],
+        "preempt_exempt_time_s": 600,
+        "preempt_exempt_time_unlimited": false,
+        "grp_jobs": null,
+        "grp_jobs_unlimited": true,
+        "grp_jobs_accrue": null,
+        "grp_jobs_accrue_unlimited": true,
+        "grp_submit_jobs": null,
+        "grp_submit_jobs_unlimited": true,
+        "max_jobs_per_user": 8,
+        "max_jobs_per_user_unlimited": false,
+        "max_jobs_per_account": null,
+        "max_jobs_per_account_unlimited": true,
+        "max_submit_jobs_per_user": 100,
+        "max_submit_jobs_per_user_unlimited": false,
+        "max_submit_jobs_per_account": null,
+        "max_submit_jobs_per_account_unlimited": true,
+        "max_jobs_accrue_per_user": null,
+        "max_jobs_accrue_per_user_unlimited": true,
+        "max_jobs_accrue_per_account": null,
+        "max_jobs_accrue_per_account_unlimited": true,
+        "max_wall_s": 86400,
+        "max_wall_unlimited": false,
+        "grp_wall_s": null,
+        "grp_wall_unlimited": true,
+        "min_priority_threshold": null,
+        "min_priority_threshold_unlimited": true
+      }
+    ],
+    "core.sacctmgr_qos_preempt": [
+      {
+        "item_no": 1,
+        "qos_id": 2,
+        "ord": 0,
+        "qos": "normal",
+        "negated": false
+      }
+    ],
+    "core.sacctmgr_qos_tres_limit": [
+      {
+        "item_no": 1,
+        "qos_id": 2,
+        "limit_name": "MaxTRESPerUser",
+        "json_path": "limits.max.tres.per.user",
+        "ord": 0,
+        "tres_type": "cpu",
+        "tres_name": null,
+        "tres_id": 1,
+        "value": 64,
+        "unit": "count",
+        "printed": "cpu=64"
+      },
+      {
+        "item_no": 1,
+        "qos_id": 2,
+        "limit_name": "MaxTRESPerUser",
+        "json_path": "limits.max.tres.per.user",
+        "ord": 1,
+        "tres_type": "mem",
+        "tres_name": null,
+        "tres_id": 2,
+        "value": 274877906944,
+        "unit": "bytes",
+        "printed": "mem=262144"
+      },
+      {
+        "item_no": 1,
+        "qos_id": 2,
+        "limit_name": "MaxTRESPerUser",
+        "json_path": "limits.max.tres.per.user",
+        "ord": 2,
+        "tres_type": "gres",
+        "tres_name": "gpu",
+        "tres_id": 1001,
+        "value": 4,
+        "unit": "count",
+        "printed": "gres/gpu=4"
+      },
+      {
+        "item_no": 1,
+        "qos_id": 2,
+        "limit_name": "MaxTRESMinsPerJob",
+        "json_path": "limits.max.tres.minutes.per.job",
+        "ord": 0,
+        "tres_type": "cpu",
+        "tres_name": null,
+        "tres_id": 1,
+        "value": 100000,
+        "unit": "tres_minutes",
+        "printed": "cpu=100000"
+      }
+    ]
+  }
+}

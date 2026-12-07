@@ -1,0 +1,41 @@
+{
+  "input": {
+    "source": "scontrol-reservation",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "ReservationName=maint StartTime=1800000000 EndTime=1800007200 Duration=02:00:00",
+      "   Nodes=n[001-002],n004 NodeCnt=3 CoreCnt=48 Features=(null) PartitionName=cpu Flags=MAINT,SPEC_NODES",
+      "   TRES=cpu=48",
+      "   Users=alice,-bob Groups=(null) Accounts=acct_a Licenses=(null) State=ACTIVE BurstBuffer=(null)",
+      "   MaxStartDelay=(null)"
+    ]
+  },
+  "expect": {
+    "core.scontrol_reservation": [
+      {"object_no": 1, "cluster": "demo", "reservation": "maint",
+       "start_at": "2027-01-15T08:00:00Z", "end_at": "2027-01-15T10:00:00Z",
+       "duration_s": 7200, "duration_unlimited": false, "state": "ACTIVE",
+       "nodes_printed": "n[001-002],n004", "node_count": 3, "core_count": 48,
+       "tres_printed": "cpu=48", "features": null, "partition": "cpu",
+       "allowed_partitions_printed": null, "licenses_printed": null, "burst_buffer": null,
+       "flags": ["MAINT", "SPEC_NODES"], "max_start_delay_printed": null,
+       "users_printed": "alice,-bob", "accounts_printed": "acct_a", "groups_printed": null,
+       "qos_printed": null, "comment": null}
+    ],
+    "core.scontrol_reservation_node": [
+      {"reservation": "maint", "ord": 0, "node_name": "n001"},
+      {"reservation": "maint", "ord": 1, "node_name": "n002"},
+      {"reservation": "maint", "ord": 2, "node_name": "n004"}
+    ],
+    "core.scontrol_reservation_tres": [
+      {"reservation": "maint", "ord": 0, "tres_type": "cpu", "tres_name": null, "value": 48.0, "unit": "count", "printed": "cpu=48"}
+    ],
+    "core.scontrol_reservation_access": [
+      {"reservation": "maint", "kind": "user", "ord": 0, "name": "alice", "negated": false},
+      {"reservation": "maint", "kind": "user", "ord": 1, "name": "bob", "negated": true},
+      {"reservation": "maint", "kind": "account", "ord": 0, "name": "acct_a", "negated": false}
+    ],
+    "issues": ["missing_field", "missing_field"]
+  }
+}

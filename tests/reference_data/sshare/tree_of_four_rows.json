@@ -1,0 +1,65 @@
+{
+  "input": {
+    "source": "sshare",
+    "format": "records",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "fields": ["Account", "Cluster", "EffectvUsage", "FairShare", "GrpTRESMins", "GrpTRESRaw", "ID", "LevelFS", "NormShares", "NormUsage", "Partition", "RawShares", "RawUsage", "TRESRunMins", "User"],
+    "records": [
+      {"Account": "root", "Cluster": "demo", "EffectvUsage": "1.000000", "FairShare": "",
+       "GrpTRESMins": "", "GrpTRESRaw": "cpu=20,mem=40960", "ID": "1", "LevelFS": "",
+       "NormShares": "1.000000", "NormUsage": "1.000000", "Partition": "", "RawShares": "",
+       "RawUsage": "1200", "TRESRunMins": "cpu=0,mem=0", "User": ""},
+      {"Account": " acct_a", "Cluster": "demo", "EffectvUsage": "1.000000", "FairShare": "",
+       "GrpTRESMins": "", "GrpTRESRaw": "cpu=20,mem=40960", "ID": "2", "LevelFS": "1.000000",
+       "NormShares": "1.000000", "NormUsage": "1.000000", "Partition": "", "RawShares": "100",
+       "RawUsage": "1200", "TRESRunMins": "cpu=0,mem=0", "User": ""},
+      {"Account": "  acct_a", "Cluster": "demo", "EffectvUsage": "1.000000",
+       "FairShare": "0.500000", "GrpTRESMins": "", "GrpTRESRaw": "cpu=20,mem=40960", "ID": "3",
+       "LevelFS": "0.500000", "NormShares": "0.500000", "NormUsage": "1.000000",
+       "Partition": "", "RawShares": "1", "RawUsage": "1200", "TRESRunMins": "cpu=0,mem=0",
+       "User": "alice"},
+      {"Account": "  acct_a", "Cluster": "demo", "EffectvUsage": "0.000000",
+       "FairShare": "1.000000", "GrpTRESMins": "", "GrpTRESRaw": "cpu=0,mem=0", "ID": "4",
+       "LevelFS": "inf", "NormShares": "0.500000", "NormUsage": "0.000000", "Partition": "",
+       "RawShares": "1", "RawUsage": "0", "TRESRunMins": "cpu=0,mem=0", "User": "bob"}
+    ]
+  },
+  "expect": {
+    "core.sshare_share": [
+      {"record_no": 1, "cluster": "demo", "assoc_id": 1, "account": "root",
+       "depth": 0, "user_name": null, "parent_account": null, "partition": null,
+       "shares_raw": null, "shares_normalized": 1.0, "usage_raw": 1200, "fair_share": null,
+       "level_fair_share": null, "level_fair_share_unlimited": false,
+       "grp_tres_mins_printed": null,
+       "grp_tres_raw_printed": "cpu=20,mem=40960"},
+      {"record_no": 2, "assoc_id": 2, "account": "acct_a", "depth": 1, "user_name": null,
+       "parent_account": "root", "shares_raw": 100, "fair_share": null,
+       "level_fair_share": 1.0, "level_fair_share_unlimited": false},
+      {"record_no": 3, "assoc_id": 3, "account": "acct_a", "depth": 2, "user_name": "alice",
+       "parent_account": null, "shares_raw": 1, "shares_normalized": 0.5,
+       "usage_effective": 1.0, "fair_share": 0.5, "level_fair_share": 0.5,
+       "level_fair_share_unlimited": false},
+      {"record_no": 4, "assoc_id": 4, "account": "acct_a", "depth": 2, "user_name": "bob",
+       "parent_account": null, "usage_raw": 0, "usage_normalized": 0.0, "fair_share": 1.0,
+       "level_fair_share": null, "level_fair_share_unlimited": true}
+    ],
+    "core.sshare_share_tres": [
+      {"record_no": 1, "kind": "grp_tres_raw", "ord": 0, "tres_type": "cpu", "tres_name": null, "tres_id": null, "value": 20, "unit": "tres_minutes", "printed": "cpu=20"},
+      {"record_no": 1, "kind": "grp_tres_raw", "ord": 1, "tres_type": "mem", "tres_name": null, "tres_id": null, "value": 40960, "unit": "tres_minutes", "printed": "mem=40960"},
+      {"record_no": 1, "kind": "tres_run_mins", "ord": 0, "tres_type": "cpu", "tres_name": null, "tres_id": null, "value": 0, "unit": "tres_minutes", "printed": "cpu=0"},
+      {"record_no": 1, "kind": "tres_run_mins", "ord": 1, "tres_type": "mem", "value": 0, "unit": "tres_minutes"},
+      {"record_no": 2, "kind": "grp_tres_raw", "ord": 0, "tres_type": "cpu", "value": 20},
+      {"record_no": 2, "kind": "grp_tres_raw", "ord": 1, "tres_type": "mem", "value": 40960},
+      {"record_no": 2, "kind": "tres_run_mins", "ord": 0, "tres_type": "cpu", "value": 0},
+      {"record_no": 2, "kind": "tres_run_mins", "ord": 1, "tres_type": "mem", "value": 0},
+      {"record_no": 3, "kind": "grp_tres_raw", "ord": 0, "tres_type": "cpu", "value": 20},
+      {"record_no": 3, "kind": "grp_tres_raw", "ord": 1, "tres_type": "mem", "value": 40960},
+      {"record_no": 3, "kind": "tres_run_mins", "ord": 0, "tres_type": "cpu", "value": 0},
+      {"record_no": 3, "kind": "tres_run_mins", "ord": 1, "tres_type": "mem", "value": 0},
+      {"record_no": 4, "kind": "grp_tres_raw", "ord": 0, "tres_type": "cpu", "value": 0},
+      {"record_no": 4, "kind": "grp_tres_raw", "ord": 1, "tres_type": "mem", "value": 0},
+      {"record_no": 4, "kind": "tres_run_mins", "ord": 0, "tres_type": "cpu", "value": 0},
+      {"record_no": 4, "kind": "tres_run_mins", "ord": 1, "tres_type": "mem", "value": 0}
+    ]
+  }
+}

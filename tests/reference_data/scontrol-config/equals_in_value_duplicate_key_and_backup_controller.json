@@ -1,0 +1,36 @@
+{
+  "input": {
+    "source": "scontrol-config",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "Configuration data as of 1799999900",
+      "ClusterName             = demo",
+      "DefMemPerCPU            = (null)",
+      "MinJobAge               = 300 sec",
+      "MinJobAge               = 600 sec",
+      "PriorityMaxAge          = 7-00:00:00",
+      "PriorityUsageResetPeriod = NONE",
+      "SchedulerParameters     = bf_window=86400,bf_max_job_test=500",
+      "SLURM_VERSION           = 26.05.4",
+      "",
+      "Slurmctld(primary) at n001 is DOWN",
+      "Slurmctld(backup) at n002 is UP"
+    ]
+  },
+  "expect": {
+    "core.scontrol_config": [
+      {"line_no": 1, "section": "status", "key": "as_of", "value_at": "2027-01-15T07:58:20Z"},
+      {"line_no": 2, "section": "main", "key": "ClusterName", "value_printed": "demo"},
+      {"line_no": 3, "section": "main", "key": "DefMemPerCPU", "value_printed": "(null)", "value_bytes": null},
+      {"line_no": 5, "section": "main", "key": "MinJobAge", "value_printed": "600 sec", "value_s": 600},
+      {"line_no": 6, "section": "main", "key": "PriorityMaxAge", "value_printed": "7-00:00:00", "value_s": 604800},
+      {"line_no": 7, "section": "main", "key": "PriorityUsageResetPeriod", "value_printed": "NONE", "value_s": null},
+      {"line_no": 8, "section": "main", "key": "SchedulerParameters", "value_printed": "bf_window=86400,bf_max_job_test=500"},
+      {"line_no": 9, "section": "main", "key": "SLURM_VERSION", "value_printed": "26.05.4"},
+      {"line_no": 11, "section": "status", "key": "Slurmctld(primary)", "value_printed": "at n001 is DOWN"},
+      {"line_no": 12, "section": "status", "key": "Slurmctld(backup)", "value_printed": "at n002 is UP"}
+    ],
+    "issues": ["duplicate_key"]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "input": {
+    "source": "sacctmgr-assoc",
+    "format": "json",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "collection": "associations",
+    "items": [
+      {"id": 7, "account": "acct_b", "user": "bob", "partition": "gpu", "cluster": "other",
+       "parent_account": "", "lineage": "/root/acct_b/0-bob/gpu/", "is_default": false,
+       "shares_raw": 2, "priority": {"set": true, "infinite": false, "number": 10},
+       "qos": [], "default": {"qos": ""}, "comment": "gpu work", "flags": ["NO_UPDATE"],
+       "accounting": [],
+       "max": {
+         "jobs": {"per": {"count": {"set": true, "infinite": false, "number": 4},
+                          "accruing": {"set": false, "infinite": true, "number": 0},
+                          "submitted": {"set": false, "infinite": true, "number": 0},
+                          "wall_clock": {"set": false, "infinite": true, "number": 0}},
+                  "active": {"set": false, "infinite": true, "number": 0},
+                  "accruing": {"set": false, "infinite": true, "number": 0},
+                  "total": {"set": false, "infinite": true, "number": 0}},
+         "tres": {"total": [],
+                  "group": {"minutes": [{"type": "cpu", "name": "", "id": 1, "count": 100000},
+                                        {"type": "gres", "name": "gpu", "id": 1001, "count": 5000}],
+                            "active": []},
+                  "minutes": {"total": [], "per": {"job": []}},
+                  "per": {"job": [], "node": [{"type": "gres", "name": "gpu", "id": 1001, "count": 2}]}},
+         "per": {"account": {"wall_clock": {"set": true, "infinite": false, "number": 60}}}},
+       "min": {"priority_threshold": {"set": false, "infinite": true, "number": 0}}}
+    ]
+  },
+  "expect": {
+    "core.sacctmgr_assoc": [
+      {"assoc_id": 7, "account": "acct_b", "user_name": "bob", "partition": "gpu",
+       "parent_account": null, "is_default": false, "shares_raw": 2,
+       "priority": 10, "priority_unlimited": false, "comment": "gpu work",
+       "flags": ["NO_UPDATE"], "max_jobs": 4, "max_jobs_unlimited": false,
+       "grp_wall_s": 3600, "grp_wall_unlimited": false}
+    ],
+    "core.sacctmgr_assoc_qos": [],
+    "core.sacctmgr_assoc_tres_limit": [
+      {"assoc_id": 7, "limit_name": "GrpTRESMins", "json_path": "max.tres.group.minutes", "ord": 0, "tres_type": "cpu", "tres_name": null, "tres_id": 1, "value": 100000, "unit": "tres_minutes", "printed": "cpu=100000"},
+      {"assoc_id": 7, "limit_name": "GrpTRESMins", "json_path": "max.tres.group.minutes", "ord": 1, "tres_type": "gres", "tres_name": "gpu", "tres_id": 1001, "value": 5000, "unit": "tres_minutes", "printed": "gres/gpu=5000"},
+      {"assoc_id": 7, "limit_name": "MaxTRESPerNode", "json_path": "max.tres.per.node", "ord": 0, "tres_type": "gres", "tres_name": "gpu", "tres_id": 1001, "value": 2, "unit": "count", "printed": "gres/gpu=2"}
+    ],
+    "issues": ["provenance_mismatch"]
+  }
+}

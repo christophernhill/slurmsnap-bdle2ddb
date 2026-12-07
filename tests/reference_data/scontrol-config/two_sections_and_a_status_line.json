@@ -1,0 +1,47 @@
+{
+  "input": {
+    "source": "scontrol-config",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "Configuration data as of 1799999900",
+      "AccountingStorageEnforce = associations,limits,qos",
+      "BOOT_TIME               = 1799900000",
+      "ClusterName             = demo",
+      "DefMemPerCPU            = 4000",
+      "MinJobAge               = 300 sec",
+      "PriorityDecayHalfLife   = 7-00:00:00",
+      "PriorityFavorSmall      = no",
+      "PriorityFlags           = ",
+      "PriorityType            = priority/multifactor",
+      "PriorityWeightAge       = 1000",
+      "PriorityWeightTRES      = (null)",
+      "SLURM_VERSION           = 26.05.4",
+      "Cgroup Support Configuration:",
+      "ConstrainCores          = yes",
+      "SystemdTimeout          = 1000 ms",
+      "",
+      "Slurmctld(primary) at n001 is UP"
+    ]
+  },
+  "expect": {
+    "core.scontrol_config": [
+      {"object_no": 1, "line_no": 1, "section": "status", "key": "as_of", "value_printed": "1799999900", "value_at": "2027-01-15T07:58:20Z", "value_int": null},
+      {"line_no": 2, "section": "main", "key": "AccountingStorageEnforce", "value_printed": "associations,limits,qos", "value_int": null, "value_s": null, "value_bool": null},
+      {"line_no": 3, "section": "main", "key": "BOOT_TIME", "value_printed": "1799900000", "value_at": "2027-01-14T04:13:20Z"},
+      {"line_no": 4, "section": "main", "key": "ClusterName", "value_printed": "demo"},
+      {"line_no": 5, "section": "main", "key": "DefMemPerCPU", "value_printed": "4000", "value_bytes": 4194304000},
+      {"line_no": 6, "section": "main", "key": "MinJobAge", "value_printed": "300 sec", "value_s": 300},
+      {"line_no": 7, "section": "main", "key": "PriorityDecayHalfLife", "value_printed": "7-00:00:00", "value_s": 604800},
+      {"line_no": 8, "section": "main", "key": "PriorityFavorSmall", "value_printed": "no", "value_bool": false},
+      {"line_no": 9, "section": "main", "key": "PriorityFlags", "value_printed": null},
+      {"line_no": 10, "section": "main", "key": "PriorityType", "value_printed": "priority/multifactor"},
+      {"line_no": 11, "section": "main", "key": "PriorityWeightAge", "value_printed": "1000", "value_int": 1000},
+      {"line_no": 12, "section": "main", "key": "PriorityWeightTRES", "value_printed": "(null)", "value_int": null},
+      {"line_no": 13, "section": "main", "key": "SLURM_VERSION", "value_printed": "26.05.4"},
+      {"line_no": 15, "section": "Cgroup Support Configuration", "key": "ConstrainCores", "value_printed": "yes", "value_bool": null},
+      {"line_no": 16, "section": "Cgroup Support Configuration", "key": "SystemdTimeout", "value_printed": "1000 ms", "value_s": null},
+      {"line_no": 18, "section": "status", "key": "Slurmctld(primary)", "value_printed": "at n001 is UP"}
+    ]
+  }
+}

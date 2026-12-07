@@ -1,0 +1,19 @@
+{
+ "input": {
+  "source": "scontrol-job",
+  "format": "json",
+  "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+  "collection": "jobs",
+  "items": []
+ },
+ "expect": {
+  "core.scontrol_job": [],
+  "core.scontrol_job_partition": [],
+  "core.scontrol_job_node": [],
+  "core.scontrol_job_tres": [],
+  "core.scontrol_job_dependency": [],
+  "core.scontrol_job_priority_by_partition": [],
+  "core.scontrol_job_allocation": [],
+  "issues": ["empty_collection"]
+ }
+}

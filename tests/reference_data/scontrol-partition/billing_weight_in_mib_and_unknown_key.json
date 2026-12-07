@@ -1,0 +1,44 @@
+{
+  "input": {
+    "source": "scontrol-partition",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "PartitionName=gpu",
+      "   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL",
+      "   AllocNodes=ALL Default=NO QoS=N/A",
+      "   DefaultTime=NONE DisableRootJobs=NO Exclusive=NO GraceTime=0 Hidden=NO",
+      "   MaxNodes=UNLIMITED MaxTime=UNLIMITED MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED",
+      "   Nodes=n[003-004]",
+      "   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO",
+      "   OverTimeLimit=NONE PreemptMode=OFF",
+      "   State=UP TotalCPUs=64 TotalNodes=2 SelectTypeParameters=NONE",
+      "   JobDefaults=(null)",
+      "   DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED",
+      "   TRES=cpu=64,mem=512000M,node=2,billing=64,gres/gpu=8",
+      "   TRESBillingWeights=CPU=2.0,Mem=256M CpuBind=none"
+    ]
+  },
+  "expect": {
+    "core.scontrol_partition": [
+      {"partition": "gpu", "is_allow_account_all": true, "is_allow_group_all": true,
+       "is_allow_qos_all": true, "is_alloc_node_all": true,
+       "tres_billing_weights_printed": "CPU=2.0,Mem=256M"}
+    ],
+    "core.scontrol_partition_node": [
+      {"ord": 0, "node_name": "n003"},
+      {"ord": 1, "node_name": "n004"}
+    ],
+    "core.scontrol_partition_tres": [
+      {"kind": "tres", "ord": 0, "tres_type": "cpu"},
+      {"kind": "tres", "ord": 1, "tres_type": "mem"},
+      {"kind": "tres", "ord": 2, "tres_type": "node"},
+      {"kind": "tres", "ord": 3, "tres_type": "billing"},
+      {"kind": "tres", "ord": 4, "tres_type": "gres", "tres_name": "gpu"},
+      {"kind": "billing_weight", "ord": 0, "tres_type": "cpu", "value": 2.0, "unit": "weight", "printed": "CPU=2.0"},
+      {"kind": "billing_weight", "ord": 1, "tres_type": "mem", "value": 0.25, "unit": "weight", "printed": "Mem=256M"}
+    ],
+    "core.scontrol_partition_access": [],
+    "issues": ["unmapped_field"]
+  }
+}

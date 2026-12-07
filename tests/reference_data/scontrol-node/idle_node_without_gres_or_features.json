@@ -1,0 +1,44 @@
+{
+  "input": {
+    "source": "scontrol-node",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "NodeName=n002 Arch=x86_64 CoresPerSocket=16 ",
+      "   CPUAlloc=0 CPUEfctv=32 CPUTot=32 CPULoad=0.01",
+      "   AvailableFeatures=(null)",
+      "   ActiveFeatures=(null)",
+      "   Gres=(null)",
+      "   NodeAddr=n002 NodeHostName=n002 Version=26.05.4",
+      "   OS=Linux 5.14.0 #1 SMP ",
+      "   RealMemory=256000 AllocMem=0 FreeMem=250000 Sockets=2 Boards=1",
+      "   State=IDLE ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A",
+      "   Partitions=cpu,gpu",
+      "   BootTime=1799900000 SlurmdStartTime=1799900600 LastBusyTime=1799999000 ResumeAfterTime=None",
+      "   SuspendTime=INFINITE",
+      "   CfgTRES=cpu=32,mem=256000M,billing=32",
+      "   AllocTRES=",
+      "   CurrentWatts=0 AveWatts=0"
+    ]
+  },
+  "expect": {
+    "core.scontrol_node": [
+      {"node_name": "n002", "cpu_alloc_count": 0, "alloc_memory_bytes": 0,
+       "state": "IDLE", "state_flags": [], "state_printed": "IDLE",
+       "reason": null, "reason_user": null, "reason_at": null, "reason_printed": null,
+       "available_features_printed": null, "active_features_printed": null,
+       "alloc_tres_printed": null, "gres_printed": null}
+    ],
+    "core.scontrol_node_partition": [
+      {"node_name": "n002", "ord": 0, "partition": "cpu"},
+      {"node_name": "n002", "ord": 1, "partition": "gpu"}
+    ],
+    "core.scontrol_node_feature": [],
+    "core.scontrol_node_tres": [
+      {"node_name": "n002", "kind": "cfg", "ord": 0, "tres_type": "cpu", "value": 32},
+      {"node_name": "n002", "kind": "cfg", "ord": 1, "tres_type": "mem", "value": 268435456000},
+      {"node_name": "n002", "kind": "cfg", "ord": 2, "tres_type": "billing", "value": 32}
+    ],
+    "core.scontrol_node_gres": []
+  }
+}

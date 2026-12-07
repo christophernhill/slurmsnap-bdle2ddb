@@ -1,0 +1,71 @@
+{
+  "input": {
+    "source": "scontrol-partition",
+    "format": "text",
+    "header": {"captured": "2027-01-15T08:00:00Z", "cluster": "demo"},
+    "lines": [
+      "PartitionName=gpu",
+      "   AllowGroups=ALL AllowAccounts=acct_a,acct_b AllowQos=normal,high",
+      "   AllocNodes=ALL Default=NO QoS=high",
+      "   DefaultTime=NONE DisableRootJobs=NO Exclusive=NO GraceTime=0 Hidden=NO",
+      "   MaxNodes=UNLIMITED MaxTime=2-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED",
+      "   Nodes=n[003-004]",
+      "   PriorityJobFactor=10 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO",
+      "   OverTimeLimit=NONE PreemptMode=OFF",
+      "   State=UP TotalCPUs=64 TotalNodes=2 SelectTypeParameters=NONE",
+      "   JobDefaults=(null)",
+      "   DefMemPerCPU=8000 MaxMemPerNode=UNLIMITED",
+      "   TRES=cpu=64,mem=512000M,node=2,billing=64,gres/gpu=8",
+      "   TRESBillingWeights=CPU=1.0,Mem=0.25G,GRES/gpu=4.0"
+    ]
+  },
+  "expect": {
+    "core.scontrol_partition": [
+      {"object_no": 1, "cluster": "demo", "partition": "gpu", "state": "UP",
+       "is_default": false, "is_hidden": false, "alternate": null, "qos": "high",
+       "allow_accounts_printed": "acct_a,acct_b", "is_allow_account_all": false,
+       "allow_groups_printed": "ALL", "is_allow_group_all": true,
+       "allow_qos_printed": "normal,high", "is_allow_qos_all": false,
+       "deny_accounts_printed": null, "is_deny_account_all": null,
+       "deny_qos_printed": null, "is_deny_qos_all": null,
+       "alloc_nodes_printed": "ALL", "is_alloc_node_all": true,
+       "is_root_only": false, "is_root_jobs_disabled": false, "is_reservation_required": false,
+       "max_time_s": 172800, "max_time_unlimited": false,
+       "default_time_s": null, "default_time_unlimited": false,
+       "over_time_limit_s": null, "over_time_limit_unlimited": false, "grace_time_s": 0,
+       "min_nodes": 0, "max_nodes": null, "max_nodes_unlimited": true,
+       "max_cpus_per_node": null, "max_cpus_per_node_unlimited": true,
+       "max_cpus_per_socket": null, "max_cpus_per_socket_unlimited": true,
+       "def_mem_per_node_bytes": null, "def_mem_per_node_unlimited": null,
+       "def_mem_per_cpu_bytes": 8388608000, "def_mem_per_cpu_unlimited": false,
+       "max_mem_per_node_bytes": null, "max_mem_per_node_unlimited": true,
+       "max_mem_per_cpu_bytes": null, "max_mem_per_cpu_unlimited": null,
+       "job_defaults_printed": null, "priority_job_factor": 10, "priority_tier": 1,
+       "preempt_mode": ["OFF"], "oversubscribe": "NO", "is_exclusive": false,
+       "is_least_loaded_nodes": false, "select_type_parameters": null,
+       "node_count": 2, "cpu_count": 64, "nodes_printed": "n[003-004]", "node_sets_printed": null,
+       "tres_printed": "cpu=64,mem=512000M,node=2,billing=64,gres/gpu=8",
+       "tres_billing_weights_printed": "CPU=1.0,Mem=0.25G,GRES/gpu=4.0"}
+    ],
+    "core.scontrol_partition_node": [
+      {"partition": "gpu", "ord": 0, "node_name": "n003"},
+      {"partition": "gpu", "ord": 1, "node_name": "n004"}
+    ],
+    "core.scontrol_partition_tres": [
+      {"partition": "gpu", "kind": "tres", "ord": 0, "tres_type": "cpu", "tres_name": null, "value": 64, "unit": "count", "printed": "cpu=64"},
+      {"partition": "gpu", "kind": "tres", "ord": 1, "tres_type": "mem", "tres_name": null, "value": 536870912000, "unit": "bytes", "printed": "mem=512000M"},
+      {"partition": "gpu", "kind": "tres", "ord": 2, "tres_type": "node", "tres_name": null, "value": 2, "unit": "count", "printed": "node=2"},
+      {"partition": "gpu", "kind": "tres", "ord": 3, "tres_type": "billing", "tres_name": null, "value": 64, "unit": "count", "printed": "billing=64"},
+      {"partition": "gpu", "kind": "tres", "ord": 4, "tres_type": "gres", "tres_name": "gpu", "value": 8, "unit": "count", "printed": "gres/gpu=8"},
+      {"partition": "gpu", "kind": "billing_weight", "ord": 0, "tres_type": "cpu", "tres_name": null, "value": 1.0, "unit": "weight", "printed": "CPU=1.0"},
+      {"partition": "gpu", "kind": "billing_weight", "ord": 1, "tres_type": "mem", "tres_name": null, "value": 0.25, "unit": "weight", "printed": "Mem=0.25G"},
+      {"partition": "gpu", "kind": "billing_weight", "ord": 2, "tres_type": "gres", "tres_name": "gpu", "value": 4.0, "unit": "weight", "printed": "GRES/gpu=4.0"}
+    ],
+    "core.scontrol_partition_access": [
+      {"partition": "gpu", "kind": "allow_account", "ord": 0, "name": "acct_a", "negated": false},
+      {"partition": "gpu", "kind": "allow_account", "ord": 1, "name": "acct_b", "negated": false},
+      {"partition": "gpu", "kind": "allow_qos", "ord": 0, "name": "normal", "negated": false},
+      {"partition": "gpu", "kind": "allow_qos", "ord": 1, "name": "high", "negated": false}
+    ]
+  }
+}
