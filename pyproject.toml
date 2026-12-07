@@ -1,0 +1,63 @@
+# Workspace root for the slurmsnap project (D-001, D-004). Nothing is built from here; the two
+# packages under packages/ are the workspace members, and this file holds the shared tool settings
+# so that they live in one place. The checks (AGENTS.md §6.2):
+#   uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run pytest
+
+[project]
+name = "slurmsnap"
+version = "0.1.0"
+description = "Converts Slurm snapshot bundles into a DuckDB store (workspace root)"
+requires-python = ">=3.11"
+dependencies = ["slurmsnap-common", "slurmsnap-ingest"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/slurmsnap-common", "packages/slurmsnap-ingest"]
+
+[tool.uv.sources]
+slurmsnap-common = { workspace = true }
+slurmsnap-ingest = { workspace = true }
+
+[dependency-groups]
+# Development tools only (D-027). The runtime depends on duckdb and pyarrow alone.
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.8", "pyright>=1.1.390"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# The design documents hold Python blocks written for reading, not for running; leave them.
+extend-exclude = ["plans", "docs"]
+
+[tool.ruff.lint]
+# E/W: style; F: errors; I: import order; UP: modern syntax; B: likely bugs; N: naming;
+# D: docstrings on every module and public function (engineering-standards.md §5); SIM: simpler
+# code; RUF: ruff's own checks.
+select = ["E", "W", "F", "I", "UP", "B", "N", "D", "SIM", "RUF"]
+ignore = [
+    "D203",  # blank line before a class docstring: conflicts with D211
+    "D213",  # summary on the second line: conflicts with D212
+    "RUF005",  # tuple concatenation reads better than unpacking for long column tuples
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-first-party = ["slurmsnap_common", "slurmsnap_ingest", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]  # test names say the behaviour; a docstring would repeat them
+
+[tool.pyright]
+include = ["packages", "tests", "tools"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

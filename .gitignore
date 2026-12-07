@@ -1,0 +1,15 @@
+# Real bundles and stores built from them hold user names, paths and command lines (AGENTS.md §7).
+*.duckdb
+cnh_store
+*.duckdb.wal
+*.tgz
+*.tar.gz
+*.txt.gz
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+dist/
