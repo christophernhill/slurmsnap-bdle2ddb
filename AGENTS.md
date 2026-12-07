@@ -602,8 +602,9 @@ No test needs Slurm, Docker or a network.
   directory.
 - **Upstream problems:** tell the user, with the file name, record or line numbers, and the
   evidence. Don't edit `../scripts/` or the bundles.
-- **Git:** this directory is a git repository (since 2026-12-07), with no remote. Don't commit
-  or push unless asked. End a commit message that Claude helped with on the line
+- **Git:** this directory is a git repository (since 2026-12-07). Its remote `origin` is the
+  private GitHub repository `christophernhill/slurmsnap-bdle2ddb`. Don't commit or push unless
+  asked. End a commit message that Claude helped with on the line
   `Helped by Claude`. Never add a `Co-Authored-By` line for Claude or any other tool: a tool is
   not an author.
 - **Keeping the docs current:** when a table, column, unit, issue code or CLI option changes,
