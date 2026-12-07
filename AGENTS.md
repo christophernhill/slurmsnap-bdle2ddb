@@ -602,8 +602,10 @@ No test needs Slurm, Docker or a network.
   directory.
 - **Upstream problems:** tell the user, with the file name, record or line numbers, and the
   evidence. Don't edit `../scripts/` or the bundles.
-- **Git:** this directory is not a git repository yet. Don't initialize one, commit or push
-  unless asked.
+- **Git:** this directory is a git repository (since 2026-12-07), with no remote. Don't commit
+  or push unless asked. End a commit message that Claude helped with on the line
+  `Helped by Claude`. Never add a `Co-Authored-By` line for Claude or any other tool: a tool is
+  not an author.
 - **Keeping the docs current:** when a table, column, unit, issue code or CLI option changes,
   update `docs/` (regenerating `schema.md`, `issues.md` and `STORE_CONTENTS.md`), README.md and
   this file in the same change. When a table or the example bundle changes, refresh
